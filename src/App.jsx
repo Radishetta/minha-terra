@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Login from './components/Login'
 import { supabase } from './lib/supabaseClient'
+import ProductList from './components/ProductList'
 
 export default function App() {
   const [session, setSession] = useState(null)
