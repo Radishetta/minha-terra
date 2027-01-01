@@ -1,20 +1,20 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, expect, test } from 'vitest'
+
+import { render, screen } from '@testing-library/react'
+import { expect, test, vi } from 'vitest'
 import App from './App'
 
-afterEach(cleanup)
+vi.mock('./lib/supabaseClient', () => ({
+  supabase: {
+    auth: {
+      onAuthStateChange: () => ({
+        data: { subscription: { unsubscribe: () => {} } },
+      }),
+    },
+  },
+}))
 
-test('shows the brand name', () => {
+test('shows the login button when signed out', () => {
   render(<App />)
-
-  const heading = screen.getByRole('heading', { level: 1 })
-
-  expect(heading.textContent).toBe('Miña Terra')
-})
-
-test('sshow the subtitle', () => {
-  render(<App />)
-
-  expect(screen.getAllByText('Ropa y accesorios')).toBeDefined()
+  expect(screen.getByRole('button', { name: 'Entrar' })).toBeDefined()
 })
